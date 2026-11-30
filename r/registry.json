@@ -24,6 +24,36 @@
       "docs": "Wrap the game in `<GamestageProvider adapter={yourAdapter}>` once, or wrap nothing at all and get the built-in. Inside a component, call `useGamestageElement(elementId)` for `{ player, state, results, settlement, select, commit, report, cue, store }`. Call `commit(optionIds, { optimistic })` with the result you would render anyway: it goes on screen in the same tick as the tap, `settlement` reads `optimistic`, and when the host answers it reads `settled` if the host agrees and `corrected` if it does not. Those are the values `data-gs-settlement` takes, so pass `settlement` straight to `<Stat settlement={...} />`. `submit` returns void and never a promise, because a component that could await a settlement would, and the player would watch a spinner where the feedback should be; the host answers through `subscribeForResults` instead. Components that take an `elementId` prop, such as `choice`, wire themselves up through this hook: give one an id and its selects, commits and settled outcomes travel over the adapter instead of over props. Build a host-backed adapter from scratch, or from `createBuiltinAdapter({ settle })` when only settlement differs."
     },
     {
+      "name": "attribute-marks",
+      "type": "registry:ui",
+      "title": "Attribute marks",
+      "description": "What the Engine said about each guessed person, one tile per attribute. A tile is exact, close or no, and the component never works a mark out or holds the answer: the value is the guessed person's own, the mark is the Engine's, and an optional direction on a number says which way the answer lies. A mark is never colour alone: each tile carries the word Exact, Close or No and a drawn mark beside it, and an arrow beside a number points up when the answer is higher and down when it is lower. The latest guess draws at the top and keeps its guess number. The columns are the app's, so a game can compare three things or six. `AttributeShareGrid` draws the same marks as squares in the theme's own colours, with no names, values or arrows, so a shared result never gives the answer away, and it draws a dashed row where the player twisted to a different person.",
+      "categories": [
+        "Game state"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/glyphs",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/attribute-marks/attribute-marks.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/attribute-marks.tsx"
+        },
+        {
+          "path": "packages/ui/src/attribute-marks/attribute-marks.css",
+          "type": "registry:style",
+          "target": "components/gamestage/attribute-marks.css"
+        }
+      ],
+      "docs": "Render `<AttributeMarks guesses columns />`. `columns` is `[{ key, label, prefix? }]` in the order the tiles are drawn; `prefix` is drawn before a number's digits, such as `#`. `guesses` is what the Engine has marked, oldest first, each `{ label, attributes: [{ key, value, mark, direction?, display? }] }` with `mark` one of `exact`, `close` or `no`. `display` replaces `value` on the tile when you shorten it, such as `AFC E`. A null value draws the `attribute-marks.none` word. `AttributeShareGrid` takes `rows`, each `{ attributes: [{ mark }] }` or `{ twist: true }`, and draws squares only. Read a tile from a test with its `data-gs-mark`, `data-key` and `data-direction`. Retune the colours with `--gs-attribute-marks-exact-fill`, `--gs-attribute-marks-exact-ink`, `--gs-attribute-marks-close-edge` and the share square with `--gs-attribute-marks-share-tile`. Every word is an `attribute-marks.*` string."
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -169,6 +199,36 @@
         }
       ],
       "docs": "Use presentation=\"buttons\" for a quiz grid, \"cards\" for a picker, \"list\" for long text answers, \"wheel\" for a spinner and \"overlay\" for a choice over a live scene. Set commitOnSelect for fast rounds; leave it off when the player should be able to change their mind. Give it an `elementId` and it wires itself to the host adapter: selects and commits reach `track` and `submit`, and settled outcomes arrive through `subscribeForResults` with no `result` prop at all. Leave the id off and it behaves exactly as before, with the host driving `result`."
+    },
+    {
+      "name": "clue-card",
+      "type": "registry:ui",
+      "title": "Clue card",
+      "description": "The clues a round has given so far, newest first, with the chip a player taps for another. The newest clue is bold and older ones sit muted beneath it, and a clue that arrives fades in. The chip is a round light-bulb button in the card's corner that asks for a clue and buys nothing: it fires `onMore` and the app confirms any cost before it asks the Engine, because the card has no idea what a clue costs. When there are no more clues the chip is not drawn at all, never disabled. A compact form draws only the newest clue and no chip, for when the keyboard is open. It sends nothing, stores nothing and calls no service.",
+      "categories": [
+        "Game state"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/glyphs",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/clue-card/clue-card.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/clue-card.tsx"
+        },
+        {
+          "path": "packages/ui/src/clue-card/clue-card.css",
+          "type": "registry:style",
+          "target": "components/gamestage/clue-card.css"
+        }
+      ],
+      "docs": "Render `<ClueCard clues more onMore />`. `clues` is the clues the player has, oldest first; the card draws them newest first. `more` says there is another clue to get and draws the chip. `onMore` fires when the chip is tapped: show your own confirmation of the cost, then ask the Engine and add the clue to `clues`. `sending` disables the chip while you wait. `compact` draws only the newest clue. Read it from a test with `data-clues`, `data-newest` on the newest row and `data-arrived` on a clue that has just come in. Every word is a `clue-card.*` string."
     },
     {
       "name": "coach-mark",
@@ -1365,6 +1425,36 @@
       "docs": "Import `app/gamestage-primitives.css` at your root beside `gamestage-tokens.css`: the press gesture and the action face come from the shared rule sets in that file, which `@gamestage/tokens` already installs. Pass `player` as the adapter's player, or `null` for a slot nobody has filled. Pass `modifier` for the band, `meta` for the line under the name and `detail` for the tail; pass `meta` and `modifier` as strings where they should be announced, because a node cannot go into an accessible name. Pass `onSelect` to make the card itself the control, and leave it off where your own button does the picking, which is what the pick carousel does. Set `selected` while the pick is reversible, `committed` once it is not, and `state` when the result is known; the component never moves between them on its own. `locked` keeps the card and shows a padlock, `disabled` takes it away."
     },
     {
+      "name": "player-search",
+      "type": "registry:ui",
+      "title": "Player search",
+      "description": "A search field and its suggestions for a game where the player names a person from a long list. The list is public and the component never marks a pick: it suggests from the candidates it is given as the player types, and hands the chosen id to the app with `onPick`. It uses the phone's own keyboard through an ordinary text input at 16px or larger, which iOS does not zoom, and draws the suggestions under the field so they sit above the open keyboard. A tap picks at once, with no submit button, and the field keeps focus so the keyboard stays open for the next guess. Matching folds accents and case, ignores full stops, apostrophes and hyphens, and puts the start of any word in a name before a match inside one; two letters are the least that suggests anything, and an app can replace the matching with its own. A refusal from the Engine is drawn under the field in the app's words and goes at the next key. Each suggestion shows a team badge, the name, the team and the position. It sends nothing, stores nothing and calls no service.",
+      "categories": [
+        "Game state"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/glyphs",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/player-search/player-search.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/player-search.tsx"
+        },
+        {
+          "path": "packages/ui/src/player-search/player-search.css",
+          "type": "registry:style",
+          "target": "components/gamestage/player-search.css"
+        }
+      ],
+      "docs": "Render `<PlayerSearch options onPick />`. `options` is everyone who can be picked, each `{ id, name, team?, teamLabel?, position? }`; `onPick(id)` fires when the player taps a suggestion or presses Enter on the highlighted one, and you send that id to the Engine. Pass `excluded` with the ids already guessed so they are not suggested again. Set `sending` while you wait on the Engine and the field and suggestions wait. If the Engine refuses the pick, pass the reason as `refusal`: it is drawn under the field and clears at the next key. `onFocusChange(focused)` says when the field has focus, so you can make room for the phone's keyboard, for example by shrinking the photo. `search(query)` replaces the built-in match when your list is too large to send or needs ranking of its own. Read it from a test with `[data-guess=\"player\"]`, each suggestion's `[data-guess-option]` and its `data-id`. Every word is a `player-search.*` string."
+    },
+    {
       "name": "podium",
       "type": "registry:ui",
       "title": "Podium",
@@ -2121,6 +2211,36 @@
         }
       ],
       "docs": "Pass the scene as `scene` and the library's own layers as `Stage.Layer` children: `<Stage scene={<canvas/>}><Stage.Layer layer=\"hud\" placement=\"top\"><Hud …/></Stage.Layer></Stage>`. `layer` is the closed set `scene`, `behind`, `hud`, `interaction`, `overlay`, `nav`, `celebration`, bottom to top, and decides the stacking order and where the layer sits, which belong to the library. `interaction` is the choice grid, slider or form the player answers with: it sits directly above the nav shell (declare the shell's height as `--gs-stage-nav-height` on the stage), 10px in from each side, no taller than 40% of the stage, and takes presses. `nav` placed `bottom` spans the glass and pays the home indicator's inset inside itself. `placement` pins an edge layer; a layer with no placement covers the stage. `pointer` overrules the default when the host knows better, which is the case a modal overlay needs: pass `pointer=\"auto\"` on an overlay meant to block the scene. Omitting `scene` is supported and renders no scene layer at all, because a quiz with nothing behind it uses the same components as a Unity build; the host's container then gives the stage its height. Pass `safeArea={false}` only when the host has already padded for the device's insets. Stage depends on tokens alone: bds.md's dependency table lists it against `hud`, which is what the reference screen composes rather than what the component imports, and a stage that imported a HUD could not be the thing a host puts its own components into. `fit` says how the stage occupies the screen (GSUI-282): `screen` fills the visible height and holds the page still; `canvas` draws at `design` size and scales to fit; `launch` shows `preview` and `launchLabel` in the host page and opens the game full screen over it, returning scroll and focus on close; `card` is a fixed-proportion box in a scrolling page (`--gs-stage-aspect`, 9/16 by default); `page` scrolls; `sheet` rises from the foot (`--gs-stage-sheet-height`). In the fixed layouts, labels inside shrink before they wrap unless the host sets otherwise, and `useStageFit()` tells any component which layout it is in. Omit `fit` for the stage as it always was."
+    },
+    {
+      "name": "staged-photo",
+      "type": "registry:ui",
+      "title": "Staged photo",
+      "description": "A mystery photo that sharpens as the player earns it. It draws the one URL it is given and nothing else: the Engine decides which stage the player has earned and signs an address for exactly that picture, already blurred on the server, so the browser never holds a sharper copy. There is no CSS filter, no blur() and no hidden second image, and a test reads the stylesheet for both. A new address is a new stage and the picture crossfades to it; an address that has expired fails to load and calls `onExpired`, the cue to ask the Engine for a new one. A player may look closer once: a tap on the photo or the magnifier button hands the app a point as fractions from 0 to 1, the app confirms the cost and asks the Engine, and the patch the Engine cuts comes back as `peekSrc`, a frame-sized picture that is clear except for one feathered circle. Under the photo it draws one dot per guess allowed and what the round is worth now. A compact form draws the photo alone, small, for when the keyboard is open. It sends nothing, stores nothing and calls no service.",
+      "categories": [
+        "Game state"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/glyphs",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/staged-photo/staged-photo.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/staged-photo.tsx"
+        },
+        {
+          "path": "packages/ui/src/staged-photo/staged-photo.css",
+          "type": "registry:style",
+          "target": "components/gamestage/staged-photo.css"
+        }
+      ],
+      "docs": "Render `<StagedPhoto src stage of />` with the address the Engine signed. `src` is the only picture ever drawn; with no `src` the frame holds its square. `onExpired` fires when `src` will not load: ask the Engine for the stage again and pass the new address. Pass `onPeek` to offer look closer; it fires with `{ x, y }` as fractions of the photo, from a tap or from the magnifier button (the centre). Confirm the cost, ask the Engine, and pass the patch back as `peekSrc`; once it is set the tap and the button go. Set `sharp` when `src` is the sharp photo at the finish. `guessesUsed`, `guessesAllowed` and `points` draw the status under the photo. `compact` draws the photo alone for an open keyboard, and `--gs-staged-photo-compact-size` sets its size. Your own controls, such as a twist button, go in `children` over the photo's corners. Read it from a test with `data-stage`, `data-of`, `data-sharp` and `img[data-guess-photo]`. Every word is a `staged-photo.*` string."
     },
     {
       "name": "stat",
