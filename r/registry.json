@@ -1855,6 +1855,34 @@
       "docs": "Pass `value` and re-render with a new one; the change counts up. Pass `countUp={false}` when the score is being restored rather than earned, and it lands at once. The count's duration is the `--gs-motion-fill` token, which is 0ms under reduced motion, so reduced motion needs nothing from the host. Read `data-gs-value` for the number and never the rendered text: mid-count they differ, which is the point."
     },
     {
+      "name": "screens",
+      "type": "registry:ui",
+      "title": "Screens",
+      "description": "Moves a game between its screens the same way every time: forward and back between splash, board and finish, and a panel such as How to play over the board without unmounting it. A tap is never held up by a transition, it animates translate, scale and opacity so a frame's centring transform survives, and under reduced motion it fades.",
+      "categories": [
+        "Composition"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/screens/screens.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/screens.tsx"
+        },
+        {
+          "path": "packages/ui/src/screens/screens.css",
+          "type": "registry:style",
+          "target": "components/gamestage/screens.css"
+        }
+      ],
+      "docs": "Wrap the game's screens: <Screens screen={name} direction=\"forward\" over={rulesOpen ? 'rules' : null}><Screen name=\"splash\">...</Screen><Screen name=\"board\">...</Screen><Screen name=\"finish\">...</Screen><Screen name=\"rules\">...</Screen></Screens>. Change screen to move; pass direction=\"back\" when going back. over names a panel shown over screen, which stays mounted. Give the parent a height. The rules it follows are in docs/motion.md."
+    },
+    {
       "name": "segments",
       "type": "registry:ui",
       "title": "Segments",
