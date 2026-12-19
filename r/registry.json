@@ -804,6 +804,70 @@
       "docs": "Pass `name` and `label`, put `field` components in the children and the submit control in `actions`. `onSubmit` gives you `(values, event)` where `values` is what the player typed, keyed by each field's `name`; an unticked checkbox is absent, exactly as it is in a native submission. Set `busy` while your own call is in flight and clear it when you answer, and pass `errors` as `[{ field, reason }]` when you reject values. Find the summary with `[data-gs-part=\"summary\"]` and the count with `[data-gs-error-count]`."
     },
     {
+      "name": "game-leaderboard",
+      "type": "registry:ui",
+      "title": "Game leaderboard",
+      "description": "A Gamestage game's leaderboard for its result screen: the top three, the player's own place with the rows either side, the full board, times where the round has a clock, and an optional nickname form. `useGameLeaderboard` reads the board once through the Gamestage client and the component draws it short or in full. The server decides every rank, score and time.",
+      "categories": [
+        "Competition"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/leaderboard",
+        "@gamestage/field",
+        "@gamestage/button",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/game-leaderboard/game-leaderboard.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/game-leaderboard.tsx"
+        },
+        {
+          "path": "packages/ui/src/game-leaderboard/game-leaderboard.css",
+          "type": "registry:style",
+          "target": "components/gamestage/game-leaderboard.css"
+        }
+      ],
+      "docs": "Call `useGameLeaderboard(game.client)` once the round is over and pass the result as `board`. Pass `onOpen` to show the full board in your own tab with `view=\"full\"`; without it, the full board opens in place. Pass `nicknames` and set `identity.nicknames: true` in gamestage.yaml to take a typed nickname. Fill `strings` from the game's Studio settings."
+    },
+    {
+      "name": "game-screen",
+      "type": "registry:ui",
+      "title": "Game screens",
+      "description": "Four screens a game starts from: StartScreen, PlayScreen, ResultScreen and LeaderboardScreen. Each has named places for the game's words and components. The header and the action hold still and only the middle scrolls. Every screen takes the words for nothing to show, a fault and a lost connection as required props, so a game cannot leave one out.",
+      "categories": [
+        "Composition"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/button",
+        "@gamestage/empty-state",
+        "@gamestage/error-state",
+        "@gamestage/loading",
+        "@gamestage/tokens"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/game-screen/game-screen.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/game-screen/game-screen.tsx"
+        },
+        {
+          "path": "packages/ui/src/game-screen/game-screen.css",
+          "type": "registry:style",
+          "target": "components/gamestage/game-screen/game-screen.css"
+        }
+      ],
+      "docs": "Give the parent a height. Put the screens inside Screens to move between them. Pass state: ready, loading, empty, error or offline; offline keeps the content and takes the notice's line. Put the question in task, or leave task out and give the question to Choice as its label; put a Hud in status, a search in entry and what just happened in notice. Show the score your server returned. Leave comparison out when there are no real figures about other players."
+    },
+    {
       "name": "glyphs",
       "type": "registry:ui",
       "title": "Glyphs",
