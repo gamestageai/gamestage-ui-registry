@@ -184,7 +184,8 @@
         "@gamestage/glyphs",
         "@gamestage/tokens",
         "@gamestage/strings",
-        "@gamestage/label-fit"
+        "@gamestage/label-fit",
+        "@gamestage/press"
       ],
       "files": [
         {
@@ -1058,7 +1059,7 @@
           "target": "components/gamestage/loading.css"
         }
       ],
-      "docs": "`<Loading />` for a spinner, `<Loading variant=\"bar\" value={0.6} />` for a bar 60% through, or `variant=\"bar\"` with no value for one that sweeps. Put it where the game will be, in a container that already has the game's size, and replace it when the round is drawn. Words come from `loading.label` and `loading.progress` in strings. The page's first paint, before any script runs, is the host HTML's job: paint the game's background on html and body and draw the same mark there. For a whole game, render `<GamestageLoader ready={ready} />` above the game from the first render, draw the game underneath from the start, and set `ready` once its first screen is drawn: one loader, fixed to the screen, so nothing jumps as the game arrives. Preload the mark in the page's HTML with `<link rel=\"preload\" as=\"image\" href=\"https://gamestage.ai/ink/chopsticks-rest.png\" crossorigin=\"anonymous\" />`."
+      "docs": "`<Loading />` for a spinner, `<Loading variant=\"bar\" value={0.6} />` for a bar 60% through, or `variant=\"bar\"` with no value for one that sweeps. Put it where the game will be, in a container that already has the game's size, and replace it when the round is drawn. Words come from `loading.label` and `loading.progress` in strings. The page's first paint, before any script runs, is the host HTML's job: paint the game's background on html and body and draw the same mark there. For a whole game, render `<GamestageLoader ready={ready} />` above the game from the first render, draw the game underneath from the start, and set `ready` once its first screen is drawn: one loader, fixed to the screen, so nothing jumps as the game arrives. The mark is carried in the component, so the loader makes no request."
     },
     {
       "name": "login",
@@ -1315,7 +1316,8 @@
       "registryDependencies": [
         "@gamestage/tokens",
         "@gamestage/glyphs",
-        "@gamestage/strings"
+        "@gamestage/strings",
+        "@gamestage/press"
       ],
       "files": [
         {
@@ -1544,6 +1546,28 @@
         }
       ],
       "docs": "Pass `count` for the number of people in the room and re-render with a new one as it moves; leave it out where you only know who is here, and pass `count={0}` to say the room is empty. Pass `format` to group the thousands: `data-gs-value` keeps the raw number, so a test never parses a separator. Pass `entries` for the people you may name, each with the adapter's player and their presence, and set `you` on the player holding the device. Children render beside the count and stay announced, which is where an invite control goes; this component never opens a share sheet itself. Pass `emptyLabel` to say something about your own game to the first arrival; the accessible name keeps the contract's \"nothing here yet\" whatever the copy says."
+    },
+    {
+      "name": "press",
+      "type": "registry:base",
+      "title": "Press",
+      "description": "The pointer handlers that mark a control as pressed while a finger is down, because iOS Safari does not apply `:active` to it. Used by Choice, Nav and Story.",
+      "categories": [
+        "Foundations"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/ui/src/runtime/press/press.ts",
+          "type": "registry:lib",
+          "target": "components/gamestage/press.ts"
+        }
+      ],
+      "cssVars": {},
+      "docs": "Spread `pressHandlers` onto a control with the `gs-pressable` class. It sets `data-gs-pressed` while a finger is down and leaves a disabled or locked control still. Choice, Nav and Story install it for you."
     },
     {
       "name": "prize-entry",
@@ -2342,7 +2366,8 @@
       "registryDependencies": [
         "@gamestage/media-frame",
         "@gamestage/hud",
-        "@gamestage/strings"
+        "@gamestage/strings",
+        "@gamestage/press"
       ],
       "files": [
         {

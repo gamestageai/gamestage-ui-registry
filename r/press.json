@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "press",
+  "title": "Press",
+  "description": "The pointer handlers that mark a control as pressed while a finger is down, because iOS Safari does not apply `:active` to it. Used by Choice, Nav and Story.",
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/runtime/press/press.ts",
+      "content": "'use client'\n\nimport type * as React from 'react'\n\n// Pressed while a finger is down, set from pointer events. iOS Safari does not\n// apply `:active` to an element with no touch listener of its own, so without\n// this a raised control never went down under a thumb (Tom, 2026-09-27). Set\n// on the element directly: React does not own this attribute, so nothing\n// re-renders on every touch. The shared press rule in gamestage-primitives.css\n// draws it, and leaves a disabled control still.\nconst UNPRESSABLE = \":disabled, [aria-disabled='true'], [data-gs-disabled='true'], [data-gs-locked='true']\"\n\nconst release = (event: React.PointerEvent<HTMLElement>) => event.currentTarget.removeAttribute('data-gs-pressed')\n\n/** Spread onto a control that carries the shared press class. */\nexport const pressHandlers = {\n  onPointerDown: (event: React.PointerEvent<HTMLElement>) => {\n    // A disabled or locked control does not move: the padlock answers instead.\n    if (event.currentTarget.matches(UNPRESSABLE)) return\n    event.currentTarget.setAttribute('data-gs-pressed', 'true')\n  },\n  onPointerUp: release,\n  onPointerCancel: release,\n  onPointerLeave: release,\n}\n",
+      "type": "registry:lib",
+      "target": "components/gamestage/press.ts"
+    }
+  ],
+  "cssVars": {},
+  "docs": "Spread `pressHandlers` onto a control with the `gs-pressable` class. It sets `data-gs-pressed` while a finger is down and leaves a disabled or locked control still. Choice, Nav and Story install it for you.",
+  "categories": [
+    "Foundations"
+  ],
+  "type": "registry:base"
+}
