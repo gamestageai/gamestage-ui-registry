@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "name-match",
+  "title": "Name match",
+  "description": "Finds a name in a long list as somebody types it: accents, case, full stops, apostrophes and hyphens are ignored, and the start of a name comes before a match inside one. Used by Player search and Searchable list.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/runtime/name-match/name-match.ts",
+      "content": "/**\n * Finding a name in a long list as somebody types it, shared by PlayerSearch\n * and SearchableList so the two cannot answer the same letters differently.\n */\n\n/** Name endings that are never the surname: \"Marvin Harrison Jr.\" is a Harrison. */\nconst SUFFIXES = new Set(['jr', 'sr', 'ii', 'iii', 'iv', 'v'])\n\n/** Letters that Unicode does not split into a plain letter and an accent. */\nconst PLAIN_LETTERS: Record<string, string> = { ø: 'o', ł: 'l', đ: 'd', ð: 'd', ı: 'i', ß: 'ss', æ: 'ae', œ: 'oe', þ: 'th' }\n\n/** Lower case, accents off, and no full stops, apostrophes or hyphens. */\nexport function foldName(text: string): string {\n  return text\n    .toLowerCase()\n    .normalize('NFD')\n    .replace(/[̀-ͯ]/g, '')\n    .replace(/[øłđðıßæœþ]/g, (letter) => PLAIN_LETTERS[letter]!)\n    .replace(/[.'’-]/g, '')\n}\n\nfunction surnameOf(words: readonly string[]): string {\n  for (let index = words.length - 1; index >= 0; index -= 1) {\n    if (!SUFFIXES.has(words[index]!)) return words[index]!\n  }\n  return words[words.length - 1] ?? ''\n}\n\n/**\n * How well a folded name matches the typed words, lower is better, or -1 for\n * no match. A player types a surname as often as a first name, so \"Allen\" must\n * reach Josh Allen and \"Mah\" must put Patrick Mahomes first. GS-2212.\n *\n * 0. the whole name, exactly;\n * 1. every word typed is a whole word of the name, and one is the surname;\n * 2. every word typed is a whole word of the name;\n * 3. a word typed starts the surname;\n * 4. the name starts with what was typed;\n * 5. every word typed starts some word of the name;\n * 6. what was typed is somewhere inside the name.\n *\n * A club or a country has no surname, so with `person` false the start of the\n * name comes first, then the start of any word, then the inside of one.\n */\nexport function rankMatch(name: string, words: readonly string[], person = true): number {\n  const nameWords = name.split(' ').filter(Boolean)\n  const query = words.join(' ')\n  if (!words.every((word) => nameWords.some((candidate) => candidate.startsWith(word)))) {\n    return name.includes(query) ? 6 : -1\n  }\n  if (name === query) return 0\n  if (!person) return name.startsWith(query) ? 1 : 2\n  const surname = surnameOf(nameWords)\n  if (words.every((word) => nameWords.includes(word))) return words.includes(surname) ? 1 : 2\n  if (words.some((word) => surname.startsWith(word))) return 3\n  if (name.startsWith(query)) return 4\n  return 5\n}\n\n/**\n * Everything whose name matches what was typed, best first. Names that match\n * equally well keep the order they came in. Nothing typed matches nothing.\n */\nexport function matchNames<T>(options: readonly T[], query: string, nameOf: (option: T) => string, person: boolean): T[] {\n  const words = foldName(query.trim()).split(/\\s+/).filter(Boolean)\n  if (words.length === 0) return []\n  const tiers: T[][] = [[], [], [], [], [], [], []]\n  for (const option of options) {\n    // A hyphen is typed as a hyphen, as a space or not at all, so a hyphenated\n    // name is tried both as one word and as two.\n    const ranks = [nameOf(option), nameOf(option).replace(/-/g, ' ')]\n      .map((name) => rankMatch(foldName(name).replace(/\\s+/g, ' ').trim(), words, person))\n      .filter((rank) => rank >= 0)\n    if (ranks.length > 0) tiers[Math.min(...ranks)]!.push(option)\n  }\n  return tiers.flat()\n}\n",
+      "type": "registry:lib",
+      "target": "components/gamestage/name-match.ts"
+    }
+  ],
+  "cssVars": {},
+  "docs": "`matchNames(options, query, nameOf, person)` returns every match, best first. Pass `person` as true to put surnames first.",
+  "categories": [
+    "Foundations"
+  ],
+  "type": "registry:base"
+}

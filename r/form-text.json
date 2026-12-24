@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-text",
+  "title": "Form text",
+  "description": "A heading and words between the questions of a form. Takes React nodes, never a string of HTML, so words from a content system cannot carry a script onto the page.",
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "@gamestage/tokens"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/form-text/form-text.tsx",
+      "content": "import * as React from 'react'\n\nimport './form-text.css'\n\n/**\n * FormText: a heading and words between the questions of a form.\n *\n * It takes React nodes and never a string of HTML, so words that came from a\n * content system cannot carry a script onto the page.\n */\nexport interface FormTextProps {\n  /** A heading for the questions that follow. */\n  title?: React.ReactNode\n  /** The words. Plain text, or `<p>` and `<a>` elements. */\n  children?: React.ReactNode\n  className?: string\n}\n\nexport function FormText({ title, children, className }: FormTextProps) {\n  return (\n    <div className={['gs-form-text', className].filter(Boolean).join(' ')} data-gs-component=\"form-text\">\n      {title ? (\n        <h3 className=\"gs-form-text__title\" data-gs-scope=\"form-text\" data-gs-part=\"label\">\n          {title}\n        </h3>\n      ) : null}\n      {children ? (\n        <div className=\"gs-form-text__body\" data-gs-scope=\"form-text\" data-gs-part=\"body\">\n          {children}\n        </div>\n      ) : null}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/gamestage/form-text.tsx"
+    },
+    {
+      "path": "packages/ui/src/form-text/form-text.css",
+      "content": "/* FormText. Every value comes from a token; nothing here is a literal colour. */\n\n.gs-form-text {\n  display: grid;\n  gap: var(--gs-space-2);\n  font-family: var(--gs-type-body-font-family);\n  font-size: var(--gs-type-body-font-size);\n  line-height: var(--gs-type-body-line-height);\n  color: var(--gs-color-ink-secondary);\n  overflow-wrap: anywhere;\n}\n\n.gs-form-text__title {\n  margin: 0;\n  color: var(--gs-color-ink);\n  /* One step above the labels it stands over. */\n  font-size: var(--gs-type-title-font-size);\n  font-weight: var(--gs-type-title-font-weight);\n  line-height: var(--gs-type-title-line-height);\n}\n\n.gs-form-text__body {\n  display: grid;\n  gap: var(--gs-space-2);\n}\n\n.gs-form-text__body > * {\n  margin: 0;\n}\n\n.gs-form-text a {\n  color: inherit;\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n.gs-form-text a:focus-visible {\n  outline: var(--gs-stroke-focus) solid var(--gs-color-selected-solid);\n  outline-offset: 2px;\n}\n",
+      "type": "registry:style",
+      "target": "components/gamestage/form-text.css"
+    }
+  ],
+  "docs": "Pass a `title`, `children`, or both. Children are plain text or `<p>` and `<a>` elements you build yourself: parse content from a CMS into elements, do not inject it.",
+  "categories": [
+    "Application surfaces"
+  ],
+  "type": "registry:ui"
+}

@@ -471,6 +471,38 @@
       "docs": "Pass `games` in the order you want them shown and `label` as the list's accessible name. Set each game's `availability` yourself and update it when your own clock says so; the component never changes it. Pass `art` as a node, an `img` or a poster of your own, and leave it out when you have none. Pass `featured` to render the first game as a full-width hero tile. Pass `availabilityWords` to translate live, starts soon and ended. Render an `empty-state` in place of this component when there is nothing to list, and an `error-state` when the list failed to load: discovery shows games and says nothing about why there are none."
     },
     {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "title": "Dropdown",
+      "description": "One answer out of a list too long to show, for a form. A sheet at the foot of the screen on touch and a list under the field for a pointer, with arrows, Home, End and typed letters. It validates nothing: `invalid` and `reason` are the host's, given directly or through the form's `errors`. An answer that is part of the game is `selector`.",
+      "categories": [
+        "Application surfaces"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/field",
+        "@gamestage/sheet",
+        "@gamestage/glyphs",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/dropdown/dropdown.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/dropdown.tsx"
+        },
+        {
+          "path": "packages/ui/src/dropdown/dropdown.css",
+          "type": "registry:style",
+          "target": "components/gamestage/dropdown.css"
+        }
+      ],
+      "docs": "Pass `name`, `label` and `options` as `[{ value, label }]`, and a `placeholder` such as \"Choose a country\". Put it inside a `form` and the chosen `value` arrives in `onSubmit` under `name`; before a choice it is absent. Find it with `[data-gs-field=\"<name>\"]` and an answer with `[data-gs-choice=\"<value>\"]`."
+    },
+    {
       "name": "empty-state",
       "type": "registry:ui",
       "title": "Empty state",
@@ -500,6 +532,49 @@
         }
       ],
       "docs": "Render it in place of the surface that has nothing in it, never beside one. Pass `label` for what is missing, the children for the sentence that says what fills it, and `actionLabel` with `onAction` for the next step, phrased as the verb of its outcome: \"Play a round\", not \"OK\". Pass `ghosts` when the surface is a list and the shape of a row tells the player what is coming. Pass `stateWord` to translate the empty word the accessible name carries. Reach for `error-state` instead when the surface failed rather than being empty: a network failure is not an absence, and rendering it as one hides the cause."
+    },
+    {
+      "name": "entry-form",
+      "type": "registry:ui",
+      "title": "Entry form",
+      "description": "A whole form drawn from data, and every state it can be in: loading, open, answers to fix, sending, sent, already entered, closed, not confirmed with the answers kept, and unable to take entries. It performs nothing: the host loads the form and sends the answers.",
+      "categories": [
+        "Application surfaces"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/form",
+        "@gamestage/field",
+        "@gamestage/radio-group",
+        "@gamestage/dropdown",
+        "@gamestage/form-text",
+        "@gamestage/button",
+        "@gamestage/loading",
+        "@gamestage/error-state",
+        "@gamestage/prize-entry",
+        "@gamestage/searchable-list",
+        "@gamestage/form-steps",
+        "@gamestage/form-image",
+        "@gamestage/file-upload",
+        "@gamestage/robot-check",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/entry-form/entry-form.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/entry-form.tsx"
+        },
+        {
+          "path": "packages/ui/src/entry-form/entry-form.css",
+          "type": "registry:style",
+          "target": "components/gamestage/entry-form.css"
+        }
+      ],
+      "docs": "Pass `link` to draw the links in the form's words. Pass `form` once it has loaded and leave it off until then. `onSubmit` gives you the answers by field id; send them, and pass back what came of it as `reply`, starting with `{ state: 'sending' }`. In a Gamestage game, `loadForm` answers with `form` and its `send` with `reply`, in these shapes. Give a question `help` for a line under it and `maxLength` for the longest answer. A `file` question needs `onUpload` and a `robot-check` question needs `robotCheck`; without them a required one shows \"You cannot enter here yet\". A `step` field starts a new step."
     },
     {
       "name": "error-state",
@@ -613,6 +688,38 @@
         }
       ],
       "docs": "Pass `name`, `label` and the `control` the player works: `text` is the default, `checkbox` and `radio` are pressed and render raised. Pass `requirement` to state required or optional in words. Pass `invalid` and `reason` together when your own validation fails a value; the field never decides that itself, and a `reason` on its own is a rule explained rather than a failure. Anything else you pass reaches the `<input>`, so `value`, `onChange`, `placeholder`, `inputMode` and `autoComplete` all work as they do on a native control. Find a field with `[data-gs-field=\"<name>\"]` and its control with `[data-gs-part=\"control\"]`."
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "One photo or file in a form: choose it or take it, see it, watch it go, remove it, and try again when it stops. It uploads nothing: the app is given the file and answers with the value to send. It refuses a file that is too large or of the wrong type before the app is asked.",
+      "categories": [
+        "Application surfaces"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/field",
+        "@gamestage/button",
+        "@gamestage/glyphs",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/file-upload/file-upload.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/file-upload.tsx"
+        },
+        {
+          "path": "packages/ui/src/file-upload/file-upload.css",
+          "type": "registry:style",
+          "target": "components/gamestage/file-upload.css"
+        }
+      ],
+      "docs": "Pass `name`, `label` and `upload(file, { onProgress, signal })`, which sends the file and resolves with the answer the form should hold, such as the file's address. Put it inside a `form` and that answer arrives in `onSubmit` under `name`; until the upload is done it is absent. A photo can carry the place it was taken: remove that before you store or show it. Check the size and the type again on your server. The preview needs `blob:` in your content security policy's `img-src`."
     },
     {
       "name": "fit",
@@ -768,6 +875,94 @@
       "docs": "Declares DM Sans from a file served by your own origin. The scale uses two weights, 400 and 600 (GSUI-292). Import gamestage-fonts.css once at the root, before gamestage-tokens.css; the woff2 files land in app/gamestage-fonts/ beside it and the stylesheet finds them by relative path, so serve that directory as a static asset. The face is latin only, which covers western Europe and not Polish, Czech, Turkish or Vietnamese.  The `font` block is metadata the installer reads for nothing; the @font-face rules in the stylesheet are the only loading mechanism this item ships, and `font.import` is blank because there is nothing remote to import. The licences, the versions and where each file came from are in packages/tokens/gamestage-fonts/README.md, and the OFL.txt ships beside the face because the licence has to travel with them."
     },
     {
+      "name": "form-image",
+      "type": "registry:ui",
+      "title": "Form image",
+      "description": "A picture between the questions of a form. Its room is held before it arrives, so nothing moves, and it says what was meant to be there when it does not.",
+      "categories": [
+        "Application surfaces"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/glyphs"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/form-image/form-image.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/form-image.tsx"
+        },
+        {
+          "path": "packages/ui/src/form-image/form-image.css",
+          "type": "registry:style",
+          "target": "components/gamestage/form-image.css"
+        }
+      ],
+      "docs": "Pass `src` and `alt`. Add `width` and `height` when you know the picture's size, and its room fits it exactly; without them the room is 16:9 and the whole picture is shown inside it. Check where the address comes from, as you would for any picture."
+    },
+    {
+      "name": "form-steps",
+      "type": "registry:ui",
+      "title": "Form steps",
+      "description": "A form asked a part at a time, with Back, Next and \"Step 2 of 3\". Every answer is kept both ways, the app checks each step before the player moves on, and a refused form opens at the step that holds the first answer to fix. It is a Form and performs nothing.",
+      "categories": [
+        "Application surfaces"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/form",
+        "@gamestage/button",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/form-steps/form-steps.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/form-steps.tsx"
+        },
+        {
+          "path": "packages/ui/src/form-steps/form-steps.css",
+          "type": "registry:style",
+          "target": "components/gamestage/form-steps.css"
+        }
+      ],
+      "docs": "Pass `steps`, each `{ id, title, fields, content }`, where `fields` is the `name` of every field in it. Return what is wrong with a step from `onCheck(values, step)` as `[{ field, reason }]` and the player stays on it. `onSubmit(values)` comes once, from the last step, with every answer. The rest is `form`'s: set `busy` while you send and pass `errors` when you refuse."
+    },
+    {
+      "name": "form-text",
+      "type": "registry:ui",
+      "title": "Form text",
+      "description": "A heading and words between the questions of a form. Takes React nodes, never a string of HTML, so words from a content system cannot carry a script onto the page.",
+      "categories": [
+        "Application surfaces"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/form-text/form-text.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/form-text.tsx"
+        },
+        {
+          "path": "packages/ui/src/form-text/form-text.css",
+          "type": "registry:style",
+          "target": "components/gamestage/form-text.css"
+        }
+      ],
+      "docs": "Pass a `title`, `children`, or both. Children are plain text or `<p>` and `<a>` elements you build yourself: parse content from a CMS into elements, do not inject it."
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -781,6 +976,7 @@
       "registryDependencies": [
         "@gamestage/tokens",
         "@gamestage/field",
+        "@gamestage/glyphs",
         "@gamestage/button",
         "@gamestage/strings"
       ],
@@ -1367,6 +1563,26 @@
       "docs": "Pass `value` as the number, not as `x3`. Everything else is stat's: `delta` for a change beside it, `settlement` for a multiplier the host has yet to confirm, `label` for the word in front of it."
     },
     {
+      "name": "name-match",
+      "type": "registry:base",
+      "title": "Name match",
+      "description": "Finds a name in a long list as somebody types it: accents, case, full stops, apostrophes and hyphens are ignored, and the start of a name comes before a match inside one. Used by Player search and Searchable list.",
+      "categories": [
+        "Foundations"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/ui/src/runtime/name-match/name-match.ts",
+          "type": "registry:lib",
+          "target": "components/gamestage/name-match.ts"
+        }
+      ],
+      "cssVars": {},
+      "docs": "`matchNames(options, query, nameOf, person)` returns every match, best first. Pass `person` as true to put surnames first."
+    },
+    {
       "name": "nav",
       "type": "registry:ui",
       "title": "Nav",
@@ -1504,6 +1720,7 @@
       "registryDependencies": [
         "@gamestage/tokens",
         "@gamestage/glyphs",
+        "@gamestage/name-match",
         "@gamestage/strings"
       ],
       "files": [
@@ -1765,6 +1982,36 @@
       "docs": "Pass `title` for what the quest asks, `detail` for the line under it, and `reward` for the pill, with `rewardId` when the host has its own id for it. Then pass either `steps`, one entry per discrete thing the quest asks for, or `value` with `max`. Pass `complete` when the host says the quest is finished; the component never infers it from every step being done, because a reward the host has not settled must not look settled. Pass `locked` for a quest that opens later, which keeps its shape and shows a padlock. It imports `./progress-bar` and `./segments`, which are the flat paths a `gamestage-ui add` produces, and `@gamestage/progress-bar` and `@gamestage/segments` are what put those files there."
     },
     {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "One answer out of a few, all on screen, for a form. Native radios, so the browser owns the arrow keys and what is sent. Two or three short answers sit side by side as cards; longer ones stack. It validates nothing: `invalid` and `reason` are the host's, given directly or through the form's `errors`.",
+      "categories": [
+        "Application surfaces"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/field",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/radio-group/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/radio-group.tsx"
+        },
+        {
+          "path": "packages/ui/src/radio-group/radio-group.css",
+          "type": "registry:style",
+          "target": "components/gamestage/radio-group.css"
+        }
+      ],
+      "docs": "Pass `name`, `label` and `options` as `[{ value, label }]`. Put it inside a `form` and the chosen `value` arrives in `onSubmit` under `name`. Set `presentation` to `list` or `cards` to choose the layout yourself. Find the group with `[data-gs-field=\"<name>\"]` and an answer with `[data-gs-choice=\"<value>\"]`."
+    },
+    {
       "name": "reactions",
       "type": "registry:ui",
       "title": "Reactions",
@@ -1857,6 +2104,37 @@
         }
       ],
       "docs": "Pass `state` for where the reward is in its lifecycle; the host owns it and changes it, the component never does. Pass `revealed` once the reveal has played: an earned reward without it is waiting, and it says so. Pass `onReveal` to let the player open it, which makes the root a real button, focusable and operable with Enter and Space; leave it off and the reward is an object to look at. `value` renders beside the name and rides `data-gs-value` machine-readably. A locked reward carries `data-gs-reward-state=\"locked\"` and never `data-gs-locked`, which stays a control attribute. Installs into components/gamestage/reward/ rather than a flat file, because `inventory` imports it by a path that has to resolve the same here and in your app."
+    },
+    {
+      "name": "robot-check",
+      "type": "registry:ui",
+      "title": "Robot check",
+      "description": "The place in a form for a check that the player is a person, with its label and its waiting, passed, expired and failed states. It loads no script and calls no service: the app brings the check and says how it went.",
+      "categories": [
+        "Application surfaces"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/field",
+        "@gamestage/button",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/robot-check/robot-check.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/robot-check.tsx"
+        },
+        {
+          "path": "packages/ui/src/robot-check/robot-check.css",
+          "type": "registry:style",
+          "target": "components/gamestage/robot-check.css"
+        }
+      ],
+      "docs": "Draw your check as the children, set `state` to `waiting`, `passed`, `expired` or `failed`, and keep the token yourself: send it with the entry and verify it on your server. For a check the player never sees, leave off `label` and pass the provider's words as `note`. A check such as Google's reCAPTCHA is an outside service that sees the player: put it in your privacy notice before you use it."
     },
     {
       "name": "round",
@@ -1969,6 +2247,39 @@
         }
       ],
       "docs": "Wrap the game's screens: <Screens screen={name} direction=\"forward\" over={rulesOpen ? 'rules' : null}><Screen name=\"splash\">...</Screen><Screen name=\"board\">...</Screen><Screen name=\"finish\">...</Screen><Screen name=\"rules\">...</Screen></Screens>. Change screen to move; pass direction=\"back\" when going back. over names a panel shown over screen, which stays mounted. Give the parent a height. The rules it follows are in docs/motion.md."
+    },
+    {
+      "name": "searchable-list",
+      "type": "registry:ui",
+      "title": "Searchable list",
+      "description": "One answer out of a list too long to look through, such as a club or a country, for a form. Dropdown with a search box in what opens: a sheet above the phone's keyboard on touch, a panel under the field for a pointer. It matches the letters typed itself, or leaves the searching to the app with `onSearch`. It validates nothing. To name a person as a guess in a game, use `player-search`.",
+      "categories": [
+        "Application surfaces"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "@gamestage/tokens",
+        "@gamestage/dropdown",
+        "@gamestage/button",
+        "@gamestage/glyphs",
+        "@gamestage/name-match",
+        "@gamestage/strings"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/searchable-list/searchable-list.tsx",
+          "type": "registry:ui",
+          "target": "components/gamestage/searchable-list.tsx"
+        },
+        {
+          "path": "packages/ui/src/searchable-list/searchable-list.css",
+          "type": "registry:style",
+          "target": "components/gamestage/searchable-list.css"
+        }
+      ],
+      "docs": "Pass `name`, `label` and `options` as `[{ value, label }]`. Put it inside a `form` and the chosen `value` arrives in `onSubmit` under `name`; before a choice it is absent. For a list too long to send to the page, pass `onSearch(query)`, wait until typing pauses before you ask your server, set `status` to `loading` or `failed`, and pass what comes back as `options`."
     },
     {
       "name": "segments",

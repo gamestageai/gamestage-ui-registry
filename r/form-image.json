@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-image",
+  "title": "Form image",
+  "description": "A picture between the questions of a form. Its room is held before it arrives, so nothing moves, and it says what was meant to be there when it does not.",
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [
+    "@gamestage/tokens",
+    "@gamestage/glyphs"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/form-image/form-image.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\n\nimport { PictureGlyph } from './glyphs'\n\nimport './form-image.css'\n\n/**\n * FormImage: a picture between the questions of a form.\n *\n * Its room is held from the first moment, so nothing under it moves when it\n * arrives, and nothing collapses when it does not. Without a size the room is\n * 16:9 and the whole picture is shown inside it, never cut.\n */\nexport interface FormImageProps {\n  src: string\n  /** What the picture shows, for a player who cannot see it. `''` when it only decorates. */\n  alt: string\n  /** The picture's own size in pixels, when it is known. The room then fits it exactly. */\n  width?: number\n  height?: number\n  className?: string\n}\n\nexport function FormImage({ src, alt, width, height, className }: FormImageProps) {\n  const [failed, setFailed] = React.useState('')\n  const ref = React.useRef<HTMLImageElement>(null)\n\n  // A picture that failed before the page woke up fires no error we could hear.\n  React.useEffect(() => {\n    const img = ref.current\n    if (img?.complete && img.naturalWidth === 0 && img.getAttribute('src')) setFailed(src)\n  }, [src])\n\n  const sized = width && height\n  return (\n    <div\n      className={['gs-form-image', className].filter(Boolean).join(' ')}\n      data-gs-component=\"form-image\"\n      data-gs-error={failed === src ? 'unknown' : undefined}\n      style={sized ? { aspectRatio: `${width} / ${height}` } : undefined}\n    >\n      {failed === src ? (\n        <div className=\"gs-form-image__failed\" data-gs-scope=\"form-image\" data-gs-part=\"empty\">\n          <PictureGlyph />\n          {alt ? <span>{alt}</span> : null}\n        </div>\n      ) : (\n        <img\n          ref={ref}\n          className=\"gs-form-image__picture\"\n          src={src}\n          alt={alt}\n          referrerPolicy=\"no-referrer\"\n          decoding=\"async\"\n          data-gs-scope=\"form-image\"\n          data-gs-part=\"media\"\n          onError={() => setFailed(src)}\n        />\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/gamestage/form-image.tsx"
+    },
+    {
+      "path": "packages/ui/src/form-image/form-image.css",
+      "content": "/* FormImage. Every value comes from a token; nothing here is a literal colour.\n   Drawn to the form fields design of 23 December 2026 (GSUI-425). */\n\n.gs-form-image {\n  aspect-ratio: 16 / 9;\n  inline-size: 100%;\n  box-sizing: border-box;\n  overflow: hidden;\n  border-radius: var(--gs-radius-control);\n  background: var(--gs-color-surface);\n}\n\n.gs-form-image__picture {\n  display: block;\n  inline-size: 100%;\n  block-size: 100%;\n  object-fit: contain;\n  /* The words show while it loads, and are read against the surface. */\n  color: var(--gs-color-ink-secondary);\n  font-family: var(--gs-type-body-font-family);\n  font-size: var(--gs-type-body-font-size);\n}\n\n/* The same room, saying what was meant to be there. */\n.gs-form-image__failed {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: var(--gs-space-2);\n  box-sizing: border-box;\n  block-size: 100%;\n  overflow: auto;\n  padding: var(--gs-space-4);\n  border: var(--gs-stroke-hairline) solid var(--gs-color-edge);\n  border-radius: inherit;\n  color: var(--gs-color-ink-secondary);\n  font-family: var(--gs-type-body-font-family);\n  font-size: var(--gs-type-body-font-size);\n  line-height: var(--gs-type-body-line-height);\n  text-align: center;\n  overflow-wrap: anywhere;\n}\n\n.gs-form-image__failed .gs-glyph {\n  flex: none;\n  font-size: var(--gs-size-icon-control);\n}\n",
+      "type": "registry:style",
+      "target": "components/gamestage/form-image.css"
+    }
+  ],
+  "docs": "Pass `src` and `alt`. Add `width` and `height` when you know the picture's size, and its room fits it exactly; without them the room is 16:9 and the whole picture is shown inside it. Check where the address comes from, as you would for any picture.",
+  "categories": [
+    "Application surfaces"
+  ],
+  "type": "registry:ui"
+}
