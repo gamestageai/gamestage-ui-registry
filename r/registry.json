@@ -531,7 +531,7 @@
           "target": "components/gamestage/empty-state.css"
         }
       ],
-      "docs": "Render it in place of the surface that has nothing in it, never beside one. Pass `label` for what is missing, the children for the sentence that says what fills it, and `actionLabel` with `onAction` for the next step, phrased as the verb of its outcome: \"Play a round\", not \"OK\". Pass `ghosts` when the surface is a list and the shape of a row tells the player what is coming. Pass `stateWord` to translate the empty word the accessible name carries. Reach for `error-state` instead when the surface failed rather than being empty: a network failure is not an absence, and rendering it as one hides the cause."
+      "docs": "Render it in place of the surface that has nothing in it, never beside one. Pass `label` for what is missing, the children for the sentence that says what fills it, and `actionLabel` with `onAction` for the next step, phrased as the verb of its outcome: \"Play a round\", not \"OK\". Pass `ghosts` when the surface is a list and the shape of a row tells the player what is coming. Set `layout` to `fullscreen` when nothing else is on the screen, and pass `mark` for a picture of what is missing. Pass `stateWord` to translate the empty word the accessible name carries. Reach for `error-state` instead when the surface failed rather than being empty: a network failure is not an absence, and rendering it as one hides the cause."
     },
     {
       "name": "entry-form",
