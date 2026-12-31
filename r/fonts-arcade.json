@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fonts-arcade",
   "title": "Gamestage fonts, arcade",
-  "description": "DM Sans for everything a player reads, from @gamestage/fonts, and League Spartan, self-hosted, for arcade's primary action and figures only (Tom, 2026-11-07). No request leaves for a third-party origin (GSUI-149). Installed for you by @gamestage/theme-arcade.",
+  "description": "The arcade theme's fonts: DM Sans from @gamestage/fonts, and League Spartan, self-hosted. Makes no third-party request. Installed for you by @gamestage/theme-arcade.",
   "registryDependencies": [
     "@gamestage/fonts"
   ],
   "files": [
     {
       "path": "packages/tokens/fonts-arcade.css",
-      "content": "/* Gamestage fonts, arcade theme: DM Sans for everything a player reads, and\n   League Spartan for the primary action and the figures (Tom, 2026-11-07,\n   replacing Bungee). DM Sans's file comes from @gamestage/fonts; League\n   Spartan's ships with this item. Nothing here reaches a third-party origin;\n   licences and provenance are in gamestage-fonts/README.md. */\n\n@font-face {\n  font-family: 'League Spartan';\n  font-style: normal;\n  font-weight: 100 900;\n  font-display: swap;\n  src: url('./gamestage-fonts/league-spartan-latin.woff2') format('woff2');\n  /* Centres capitals in the line: the file's own metrics (ascender 0.70em,\n     descender 0.22em, cap 0.66em) sat them 0.09em high. Same 0.92em line. */\n  ascent-override: 79%;\n  descent-override: 13%;\n  line-gap-override: 0%;\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,\n    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,\n    U+2212, U+2215, U+FEFF, U+FFFD;\n}\n\n@font-face {\n  font-family: 'DM Sans';\n  font-style: normal;\n  font-weight: 400 900;\n  font-display: swap;\n  src: url('./gamestage-fonts/dm-sans-latin.woff2') format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,\n    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,\n    U+2212, U+2215, U+FEFF, U+FFFD;\n}\n\n",
+      "content": "/* Fonts for the arcade theme, self-hosted. Licences are in gamestage-fonts/README.md. */\n\n@font-face {\n  font-family: 'League Spartan';\n  font-style: normal;\n  font-weight: 100 900;\n  font-display: swap;\n  src: url('./gamestage-fonts/league-spartan-latin.woff2') format('woff2');\n  /* Centres capitals in the line. */\n  ascent-override: 79%;\n  descent-override: 13%;\n  line-gap-override: 0%;\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,\n    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,\n    U+2212, U+2215, U+FEFF, U+FFFD;\n}\n\n@font-face {\n  font-family: 'DM Sans';\n  font-style: normal;\n  font-weight: 400 900;\n  font-display: swap;\n  src: url('./gamestage-fonts/dm-sans-latin.woff2') format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,\n    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,\n    U+2212, U+2215, U+FEFF, U+FFFD;\n}\n\n",
       "type": "registry:style",
       "target": "app/gamestage-fonts-arcade.css"
     },
@@ -27,7 +27,7 @@
       "target": "app/gamestage-fonts/league-spartan-OFL.txt"
     }
   ],
-  "docs": "Import gamestage-fonts-arcade.css once at the root, before gamestage-tokens.css, in place of gamestage-fonts.css. It declares the same two faces the base pairing does, because arcade uses the same two, and the files come from @gamestage/fonts rather than from here: one copy on disk, not two. A theme can name any family it likes, because the families are tokens; what it cannot do is load one, and a theme whose family is not loaded falls through its stack in silence and looks like a theme that changed nothing. The licences, the versions and where each file came from are in packages/tokens/gamestage-fonts/README.md, and each OFL.txt ships beside the faces because the licence has to travel with them.",
+  "docs": "Import gamestage-fonts-arcade.css once at the root, before gamestage-tokens.css, in place of gamestage-fonts.css. It declares DM Sans and League Spartan. The licences, the versions and where each file came from are in packages/tokens/gamestage-fonts/README.md, and each OFL.txt ships beside the faces because the licence has to travel with them.",
   "categories": [
     "Foundations"
   ],

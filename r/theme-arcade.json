@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-arcade",
   "title": "Arcade theme",
-  "description": "The arcade look: gradient surfaces, a heavy dark outline on every control, circular player identity, and a League Spartan display face for scores and numbers. Install it, then set data-gs-theme=\"arcade\" on the root. It brings its own typeface, which is the part a theme cannot do on its own.",
+  "description": "The arcade look: gradient surfaces, a heavy dark outline on every control, circular player identity, and League Spartan for figures. Install it, then set data-gs-theme=\"arcade\" on the root.",
   "registryDependencies": [
     "@gamestage/tokens",
     "@gamestage/fonts-arcade"

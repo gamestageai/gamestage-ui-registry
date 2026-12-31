@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-paper",
   "title": "Paper theme",
-  "description": "A quiet printed look for editorial and broadcast furniture: near-white surfaces, square corners, hairline rules, IBM Plex Sans for everything, numbers included, and a press that squeezes and shifts colour instead of dropping 6px. Install it, then set data-gs-theme=\"paper\" on the root.",
+  "description": "A quiet printed look for editorial and broadcast sites: near-white surfaces, square corners, hairline rules, IBM Plex Sans for everything, and a press that squeezes and shifts colour. Install it, then set data-gs-theme=\"paper\" on the root.",
   "registryDependencies": [
     "@gamestage/tokens",
     "@gamestage/fonts-paper"
@@ -15,7 +15,7 @@
       "target": "app/gamestage-theme-paper.css"
     }
   ],
-  "docs": "Import gamestage-theme-paper.css after gamestage-tokens.css, and set data-gs-theme=\"paper\" on <html> or on any subtree. Paper is the theme that shows the layer is more than a palette: it differs from base and from arcade on typeface, press gesture, edge treatment and radius, so a greyscale screenshot of the three still shows three products. Its press gesture is scale(0.97) with a colour shift; under prefers-reduced-motion the build replaces the gesture with none and the colour shift carries the whole response.",
+  "docs": "Import gamestage-theme-paper.css after gamestage-tokens.css, and set data-gs-theme=\"paper\" on <html> or on any subtree. It changes colour, typeface, press gesture, edge treatment and radius. A press scales to 0.97 with a colour shift, and only shifts colour under reduced motion.",
   "categories": [
     "Foundations"
   ],

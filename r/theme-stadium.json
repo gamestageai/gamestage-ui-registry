@@ -15,7 +15,7 @@
       "target": "app/gamestage-theme-stadium.css"
     }
   ],
-  "docs": "Import gamestage-theme-stadium.css after gamestage-tokens.css, and set data-gs-theme=\"stadium\" on <html> or on any subtree. Stadium changes colour and nothing else, and keeps the base DM Sans for everything, which is why it depends on @gamestage/fonts rather than on a font item of its own. Compare it with @gamestage/theme-paper, which changes typeface, press gesture, edge treatment and radius as well.",
+  "docs": "Import gamestage-theme-stadium.css after gamestage-tokens.css, and set data-gs-theme=\"stadium\" on <html> or on any subtree. It keeps DM Sans for everything and changes colour and the press, which brightens the ring in place of moving.",
   "categories": [
     "Foundations"
   ],
